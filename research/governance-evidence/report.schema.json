@@ -53,6 +53,35 @@
           "accessed": {
             "type": "string",
             "format": "date"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "merged",
+              "published",
+              "fixture",
+              "unknown"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
           }
         }
       }

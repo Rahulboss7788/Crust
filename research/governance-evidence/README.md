@@ -1,7 +1,8 @@
 # GOV-02 — Governance evidence taxonomy and portable report schema
 
 Documentation-only, offline, fictional. Issue: Solizardking/Crust #824 (0.25 SOL, deadline 2027-01-06).
-Research context named by the issue: the isolated Percolator x Crust PR #41 advisory model.
+Research context named by the issue: the isolated Percolator x Crust PR #41 advisory model,
+pinned below (draft, unmerged).
 No real wallet or authority was inspected. No transaction, key, deployment, signing,
 authority change, or live protocol inspection was performed.
 
@@ -39,6 +40,22 @@ https://developers.squads.so/squads-api/api-reference/v1/policies (accessed 2026
 That is `DOCUMENTED` evidence about documented behaviour only. It does not verify any
 live Squads account, member set, threshold, or authority, and none was inspected.
 
+## 2a. Pinned advisory-model source (draft)
+
+Source: https://github.com/Solizardking/percolator-crust/pull/41 — **draft /
+unmerged** fictional advisory model. Pinned head, verified 2026-12-27 by
+`git fetch origin pull/41/head` + `git rev-parse` + `sha256sum`:
+
+- Head commit: `b52ebca693586ebba8f1c7ddb6f96cde0b59176f`
+- `research/governance-lean/Governance.lean` — SHA-256 `35a0458538a1c00762b6b141ce6e737b3bf3de92da8f49ac9487da9ccd50c764`
+- `research/governance-lean/README.md` — SHA-256 `4c3c9955492aebfbf7ff208bc0d2e8f5b2f6820c9ce8a5fef0225d73cfa53eaa`
+- `research/governance-lean/REPLAY.md` — SHA-256 `a587e125f6792fd7aa40303bd69166d0cb0753b3c33f0d08aa67ae88a353a54f`
+- `research/governance-lean/Review.lean` — SHA-256 `5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c10548628f6a`
+
+Pinning identifies the exact draft content; it does not establish that the
+model is correct, safe, merged, deployed, or connected to any real multisig.
+If the PR head moves, re-pin and re-hash before citing it again.
+
 ## 3. Portable report schema
 
 `report.schema.json` (JSON Schema 2020-12) defines one report: metadata, pinned sources,
@@ -50,16 +67,23 @@ and entries. Each entry requires: `claim_id`, `statement`, `class`, `evidence`,
     python3 validate_report.py example-report.json
     python3 validate_report.py --self-test
 
-The self-test runs three negative controls that must be rejected:
-(1) an `UNVERIFIED_ASSERTION` with `status: passed` and no evidence,
-(2) a `SCOPED_PROOF` missing its assumption set,
-(3) an entry with an empty `does_not_establish` field.
+The validator implements every check declared in `report.schema.json`:
+required top-level and per-entry fields, the `GOV-02` slot const, date
+formats, evidence class/kind and status enums, source kind/status enums,
+source pin presence, and per-file SHA-256 metadata format — plus the taxonomy
+rules (passed claims need evidence detail; `SCOPED_PROOF` needs assumptions).
+It does not implement generic JSON Schema features beyond this schema
+(no `$ref`; date is the only format checked).
+The self-test runs fourteen negative controls that must be rejected, covering
+unverified-passed, missing assumptions, empty `does_not_establish`, missing
+entry field, bad class/status/evidence-kind, missing source pin, bad source
+kind/status, malformed file SHA-256, bad date, and empty entries/limitations.
 
 ## 4. Limitations
 
-- The exact pinned commit of the PR #41 research context is recorded as `UNKNOWN`
-  in the example rather than guessed; pin it before any claim about that model is
-  upgraded above `UNVERIFIED_ASSERTION`.
+- The PR #41 source is pinned at `b52ebca693586ebba8f1c7ddb6f96cde0b59176f`
+  (section 2a) but remains a draft; no claim about that model is upgraded
+  above `UNVERIFIED_ASSERTION` on pinning alone.
 - Documentation citations describe documented behaviour at access date; docs change.
 - This taxonomy classifies evidence; it does not audit, certify, or approve anything.
 
