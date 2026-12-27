@@ -1,0 +1,76 @@
+{
+  "report_id": "gov02-fictional-example-1",
+  "slot": "GOV-02",
+  "generated": "2026-12-27",
+  "sources": [
+    {
+      "kind": "docs",
+      "locator": "https://developers.squads.so/squads-api/api-reference/v1/policies",
+      "pin": "accessed-version-unknown",
+      "accessed": "2026-12-27"
+    },
+    {
+      "kind": "fixture",
+      "locator": "this report, fictional advisory fixture",
+      "pin": "n/a-fixture",
+      "accessed": "2026-12-27"
+    },
+    {
+      "kind": "repo",
+      "locator": "Percolator x Crust PR #41 isolated model (named in issue #824)",
+      "pin": "UNKNOWN-not-pinned-in-this-example",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "entries": [
+    {
+      "claim_id": "GOV02-001",
+      "statement": "Fictional fixture: a 2-of-3 advisory panel recommends action A.",
+      "class": "FICTIONAL_FIXTURE",
+      "evidence": {
+        "kind": "fixture",
+        "detail": "Invented panel defined here; no real people or accounts."
+      },
+      "does_not_establish": "Anything about a real multisig, member set, or authority.",
+      "status": "passed"
+    },
+    {
+      "claim_id": "GOV02-002",
+      "statement": "Documented Squads behaviour separates initiate, vote, and execute signer permissions, with threshold and time-lock rules.",
+      "class": "DOCUMENTED",
+      "evidence": {
+        "kind": "documentation",
+        "detail": "Official Squads developer docs, URL in sources, accessed 2026-12-27."
+      },
+      "does_not_establish": "Configuration of any live account; none was inspected.",
+      "status": "passed"
+    },
+    {
+      "claim_id": "GOV02-003",
+      "statement": "The advisory model in PR #41 proves the fictional recommendation is safe to execute.",
+      "class": "UNVERIFIED_ASSERTION",
+      "evidence": {
+        "kind": "attribution",
+        "detail": "Asserted for illustration; source pin is UNKNOWN, no reproduction attached."
+      },
+      "does_not_establish": "Safety, correctness, or executability of anything.",
+      "status": "not_run"
+    },
+    {
+      "claim_id": "GOV02-004",
+      "statement": "Exact pinned commit of the PR #41 research context.",
+      "class": "UNKNOWN",
+      "evidence": {
+        "kind": "missing",
+        "detail": "Not pinned in this example; must be pinned before upgrading GOV02-003."
+      },
+      "does_not_establish": "Either that the model matches, or differs from, any revision.",
+      "status": "not_run"
+    }
+  ],
+  "limitations": [
+    "Wholly fictional example; no real wallet or authority inspected.",
+    "Documentation describes documented behaviour at access date only.",
+    "Taxonomy classifies evidence; it is not an audit or approval."
+  ]
+}
